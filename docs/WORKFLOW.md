@@ -39,7 +39,7 @@ Scripts referenced below are in `scripts/`, the Unity sender in `unity/`, the GS
 | File | Runs on | Purpose |
 |---|---|---|
 | `scripts/tobii_g2_lsl_bridge.py` | recording laptop | Reads the glasses live stream (UDP) → LSL streams `TobiiG2_Gaze/_Gyro/_Accel/_Events/_Clock`; optionally forwards marker streams to the glasses SD recording. |
-| `scripts/lab_markers.py` | recording laptop | Type markers by hand → LSL `LabMarkers` (+ `LabMarkers_PCClock`). |
+| `scripts/lab_markers.py` | recording laptop | Type markers by hand → LSL `LabMarkers` (+ `LabMarkers_PCClock`: pair LSL time / PC unix time every 60 s). Own, Tobii-specific version (no EEG montage metadata). |
 | `unity/LslMarkerSender.cs` | Unity | Minimal Unity marker sender (`UnityMarkers`, source_id `unity_simulation`); `LslMarkerSender.Send("event")` from any script; auto test markers every 3 s (switch off in Inspector); duplicate copies disable themselves. Needs package **LSL4Unity** (`https://github.com/labstreaminglayer/LSL4Unity.git`). |
 | `scripts/lsl_list_streams.py` | any PC | Lists all LSL streams in the network (name, type, host, format, rate, source_id); `--watch NAME` shows samples live incl. clock offset. First check when a stream "is missing". |
 | `scripts/tobii_g2_sync.py` | offline | SD data + XDF → LSL time and video time; checks that SD file and XDF belong together; exports CSVs; lists SD events. Also a Python module (`Sync`). |
