@@ -72,7 +72,7 @@ Python: `pip install -r requirements.txt`. Optional for the video check: FFmpeg 
 0. Hardware: RU on, glasses on RU (HDMI), laptop on RU WLAN + lab LAN cable, SD card in RU.
 1. **Simulink GSR model** start (g.Nautilus → `1ch_Nautilus_GSR_data_stream`, without the g.tec Tobii block).
 2. **Bridge:** `python tobii_g2_lsl_bridge.py --forward-markers LabMarkers UnityMarkers`
-   (list every marker stream that should also go to the SD card, e.g. the simulator's `UnitySim_Markers`; without names only `LabMarkers`). Console must show `Marker-Weiterleitung aktiv (… -> Brille)` for each stream and rates ~50 / ~92 / ~104 Hz every 10 s. Order relative to the marker senders does not matter – the bridge waits for them.
+   (list every marker stream that should also go to the SD card, e.g. the simulator's `UnitySim_Markers`; without names only `LabMarkers`). **Only text (marker) streams are forwarded** – a numeric stream such as `UnitySim_Data` (13 ch @ 50 Hz) is refused with a warning, because every sample would become an event on the glasses; record it via the LabRecorder only. Console must show `Marker-Weiterleitung aktiv (… -> Brille)` for each stream and rates ~50 / ~92 / ~104 Hz every 10 s. Order relative to the marker senders does not matter – the bridge waits for them.
 3. **Marker senders:** `python lab_markers.py`; Unity (Play).
 4. **Controller:** participant, calibration (participant looks at the card centre at 0.8–1.2 m during the 2–5 s after start).
 5. **LabRecorder:** *Update* → check that all streams are listed and ticked (`TobiiG2_Gaze`, `_Gyro`, `_Accel`, `_Events`, `_Clock`, GSR, `LabMarkers`, `LabMarkers_PCClock`, Unity streams …) → **Record**. Bridge should have run ≥ 30 s by now (normally automatic).
@@ -151,6 +151,7 @@ python tobii_g2_sync.py --sd <folder>\livedata.json.gz --xdf <session>.xdf --mar
 | Stream missing in LabRecorder | Sender not running or started after *Record* → *Update*; check with `lsl_list_streams.py`; firewall (ports 16571–16604); wrong network (lab via LAN cable). |
 | Bridge: "Seit 3 s keine Daten" | Glasses not connected / laptop not on RU WLAN. The bridge keeps trying – no restart needed. |
 | Marker not on SD / not in Pro Lab | Sent while no Controller recording ran (end marker after stop); stream name not passed to `--forward-markers`; bridge console shows `nicht an Brille gesendet`. |
+| Bridge: "ist kein Marker-Stream … wird NICHT an die Brille weitergeleitet" | A numeric data stream was passed to `--forward-markers` – remove it there; tick it in the LabRecorder instead. |
 | Every Unity marker arrives several times | `LslMarkerSender` attached more than once → Hierarchy search `t:LslMarkerSender`, keep one (current version disables duplicates). |
 | Unity: error about `UnityEngine.Input` | New Input System only – handled in current script (test key M only with legacy input). |
 | `tobii_g2_sync.py`: "stammen nicht aus derselben Aufnahme" | Wrong `livedata.json.gz` / XDF pair. |

@@ -186,8 +186,16 @@ def forward_markers(stop, clock, name="LabMarkers"):
         found = resolve_byprop("name", name, timeout=5)
     if stop.is_set():
         return
-    inlet = StreamInlet(found[0])
     info = found[0]
+    # Nur echte Marker-Streams (Text) weiterleiten. Ein Zahlen-Stream (z. B. 50 Hz
+    # Simulationsdaten) wuerde sonst jedes Sample als Event an die Brille schicken.
+    if info.channel_format() != 3:   # 3 = cf_string
+        rate = "unregelmaessig" if info.nominal_srate() == 0 else f"{info.nominal_srate():g} Hz"
+        print(f"WARNUNG: '{name}' ist kein Marker-Stream ({info.channel_count()} Kanal/Kanaele, "
+              f"Format {FMT.get(info.channel_format(), info.channel_format())}, {rate}) - "
+              f"wird NICHT an die Brille weitergeleitet. Ins XDF kommt er ueber den LabRecorder.")
+        return
+    inlet = StreamInlet(info)
     # Uhrenabgleich zum Sender einmal vorab anstossen: der erste Aufruf von
     # time_correction() dauert einige 100 ms - sonst verzoegert er den ersten Marker
     # (frueher ~0,7 s beim ersten LabMarker; ets war trotzdem korrekt).
