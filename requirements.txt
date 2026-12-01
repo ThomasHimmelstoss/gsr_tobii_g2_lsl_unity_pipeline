@@ -1,0 +1,4 @@
+pylsl>=1.16
+numpy
+pyxdf
+matplotlib

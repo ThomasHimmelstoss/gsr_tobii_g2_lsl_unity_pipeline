@@ -1,0 +1,49 @@
+# ---- Messdaten: NIE ins Repository (Probandendaten, grosse Dateien) ----
+*.xdf
+*.mp4
+*.json.gz
+*.npz
+*.csv
+*.tsv
+*.xlsx
+data/
+recordings/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- MATLAB / Simulink: Build- und Cache-Dateien ----
+slprj/
+*.slxc
+*.mexw64
+*.asv
+*.autosave
+*_ert_rtw/
+*_grt_rtw/
+*.slx.r20*
+
+# ---- Unity: nur Assets/, Packages/, ProjectSettings/ versionieren ----
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.vscode/
+
+# ---- System ----
+Thumbs.db
+.DS_Store
