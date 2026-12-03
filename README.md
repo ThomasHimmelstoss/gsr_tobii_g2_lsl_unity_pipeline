@@ -1,4 +1,4 @@
-# g.tec GSR + Tobii Pro Glasses 2 ↔ LSL pipeline
+# g.tec GSR + Tobii Pro Glasses 2 + Unity Driving Simulation ↔ LSL pipeline
 
 Records Tobii Pro Glasses 2 gaze/IMU data, GSR (g.Nautilus via Simulink) and event markers (lab markers, Unity) with Lab Streaming Layer, writes the markers additionally into the glasses' SD recording, and converts SD data / scene video to LSL time offline.
 
