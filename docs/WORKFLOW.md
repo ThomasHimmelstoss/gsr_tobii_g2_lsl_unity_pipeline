@@ -69,8 +69,8 @@ Python: `pip install -r requirements.txt`. Optional for the video check: FFmpeg 
 
 ## 5. Session procedure (detailed)
 
-0. Hardware: RU on, glasses on RU (HDMI), laptop on RU WLAN + lab LAN cable, SD card in RU.
-1. **Simulink GSR model** start (g.Nautilus → `1ch_Nautilus_GSR_data_stream`, without the g.tec Tobii block).
+0. Hardware: RU on, glasses on RU (HDMI), laptop on RU WLAN + lab LAN cable, SD card in RU, apply GSR + gel.
+1. **Simulink GSR model** start (start gtec Suite -> g.HIsys -> Select "GSR_LSL" simulink model -> g.Nautilus → `1ch_Nautilus_GSR_data_stream`, without the g.tec Tobii block).
 2. **Bridge:** `python tobii_g2_lsl_bridge.py --forward-markers LabMarkers UnityMarkers`
    (list every marker stream that should also go to the SD card, e.g. the simulator's `UnitySim_Markers`; without names only `LabMarkers`). **Only text (marker) streams are forwarded** – a numeric stream such as `UnitySim_Data` (13 ch @ 50 Hz) is refused with a warning, because every sample would become an event on the glasses; record it via the LabRecorder only. Console must show `Marker-Weiterleitung aktiv (… -> Brille)` for each stream and rates ~50 / ~92 / ~104 Hz every 10 s. Order relative to the marker senders does not matter – the bridge waits for them.
 3. **Marker senders:** `python lab_markers.py`; Unity (Play).
@@ -81,6 +81,7 @@ Python: `pip install -r requirements.txt`. Optional for the video check: FFmpeg 
 8. End marker → **Controller: stop recording** → **LabRecorder: Stop.**
 9. Stop the rest: bridge (Ctrl+C), `lab_markers.py` (`q`), Unity, Simulink.
 10. **Data:** note Controller recording name ↔ participant ↔ XDF. Copy the recording folder from the SD card (`projects/<id>/recordings/<id>/segments/1/` → `livedata.json.gz`, `fullstream.mp4`) into the session folder next to the XDF (for our scripts). For Pro Lab, import from the SD card itself (section 9). **Recorded data never goes into this repository.**
+11. **After the Experiment:** Make sure to turn off all devices (tobii, gsr sensor, g.tec amplifier - and put them to charge (tobii battery to charging station, gsr sensor check battery by light color, g.tec amplifier put on inductive charging station)
 
 ---
 
